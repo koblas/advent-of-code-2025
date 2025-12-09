@@ -50,23 +50,8 @@ func ParseInput(lines []string) (Input, error) {
 	return input, nil
 }
 
-func contained(ranges []*Range, item int) bool {
-	for _, r := range ranges {
-		if item >= r.low && item <= r.high {
-			return true
-		}
-	}
-	return false
-}
-
 func PartOneSolution(input Input) (int, error) {
 	sum := 0
-
-	for _, item := range input.items {
-		if contained(input.ranges, item) {
-			sum += 1
-		}
-	}
 
 	return sum, nil
 }
